@@ -1,0 +1,1347 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>历史拐点中的小人物</title>
+
+  <style>
+    :root {
+      --bg: #f6f3ea;
+      --ink: #1f2d2f;
+      --muted: #5d6c70;
+      --card: #fffaf1;
+      --line: #d7ceb8;
+      --accent: #b24a2f;
+      --accent-2: #1e6f5c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 0%, #eadfca 0%, transparent 30%),
+        radial-gradient(circle at 90% 100%, #d8e7dc 0%, transparent 25%),
+        var(--bg);
+      font-family: "Source Han Serif SC", "Noto Serif SC", serif;
+    }
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 20px 16px 50px; }
+    .hero {
+      border: 1px solid var(--line);
+      background: linear-gradient(135deg, #fff7ea, #f1efe9);
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 10px 28px rgba(20, 20, 20, 0.08);
+    }
+    h1 { margin: 0; font-size: clamp(28px, 4vw, 44px); letter-spacing: 0.5px; }
+    .sub { margin-top: 10px; color: var(--muted); line-height: 1.7; }
+    .filters { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+    select, button {
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 10px 12px;
+      border-radius: 10px;
+      color: var(--ink);
+      font-size: 14px;
+      cursor: pointer;
+    }
+    button { background: var(--accent-2); color: #fff; border-color: var(--accent-2); }
+    .stats { margin-top: 10px; color: var(--muted); font-size: 14px; }
+    .ad-wrap {
+      margin-top: 12px;
+      border: 1px dashed #c8b899;
+      background: #fff;
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .ad-label {
+      font-size: 12px;
+      color: #8a7c61;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+    .ad-placeholder p { margin: 0; color: var(--muted); font-size: 13px; }
+    .grid {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 6px 16px rgba(23, 36, 41, 0.08);
+    }
+    .card img { width: 100%; height: 220px; object-fit: cover; background: #ece7dc; }
+    .card h3 { margin: 8px 14px 0; font-size: 22px; }
+    .meta { margin: 10px 14px 0; color: var(--accent); font-size: 13px; }
+    .idn { margin: 4px 14px 8px; color: var(--muted); font-size: 14px; }
+    .card p { margin: 0 14px 10px; line-height: 1.65; font-size: 14px; }
+    .story { border-top: 1px dashed var(--line); padding-top: 10px; }
+    footer { margin-top: 24px; color: var(--muted); font-size: 13px; }
+    @media (max-width: 700px) {
+      .card img { height: 190px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <h1>历史拐点中的小人物</h1>
+      <p class="sub">按“古代 / 近代 / 现代”与国家分层整理。每条含身份、拐点、事迹、影响与可直接引用的叙事稿，并附在线获取的配图。</p>
+      <div class="filters">
+        <select id="period">
+          <option value="">全部时代</option>
+          <option value="古代">古代</option>
+<option value="近代">近代</option>
+<option value="现代">现代</option>
+        </select>
+        <select id="country">
+          <option value="">全部国家/地区</option>
+          <option value="东德">东德</option>
+<option value="中国">中国</option>
+<option value="乌克兰">乌克兰</option>
+<option value="以色列">以色列</option>
+<option value="伊朗">伊朗</option>
+<option value="俄国">俄国</option>
+<option value="加拿大">加拿大</option>
+<option value="南非">南非</option>
+<option value="印度">印度</option>
+<option value="叙利亚">叙利亚</option>
+<option value="古巴">古巴</option>
+<option value="古希腊">古希腊</option>
+<option value="古罗马">古罗马</option>
+<option value="埃及">埃及</option>
+<option value="塞尔维亚">塞尔维亚</option>
+<option value="墨西哥">墨西哥</option>
+<option value="尼日利亚">尼日利亚</option>
+<option value="巴基斯坦">巴基斯坦</option>
+<option value="巴西">巴西</option>
+<option value="德国">德国</option>
+<option value="德国（东德）">德国（东德）</option>
+<option value="德意志">德意志</option>
+<option value="意大利（佛罗伦萨）">意大利（佛罗伦萨）</option>
+<option value="意大利（那不勒斯）">意大利（那不勒斯）</option>
+<option value="捷克斯洛伐克">捷克斯洛伐克</option>
+<option value="日本">日本</option>
+<option value="智利">智利</option>
+<option value="法兰西/十字军世界">法兰西/十字军世界</option>
+<option value="法国">法国</option>
+<option value="波兰">波兰</option>
+<option value="波希米亚（今捷克）">波希米亚（今捷克）</option>
+<option value="海地">海地</option>
+<option value="爱尔兰">爱尔兰</option>
+<option value="神圣罗马帝国">神圣罗马帝国</option>
+<option value="突尼斯">突尼斯</option>
+<option value="罗马尼亚">罗马尼亚</option>
+<option value="美国">美国</option>
+<option value="苏丹">苏丹</option>
+<option value="苏联">苏联</option>
+<option value="英国">英国</option>
+<option value="英国（北爱）">英国（北爱）</option>
+<option value="英格兰">英格兰</option>
+<option value="荷兰/德国">荷兰/德国</option>
+<option value="菲律宾">菲律宾</option>
+<option value="越南">越南</option>
+<option value="阿根廷">阿根廷</option>
+<option value="韩国">韩国</option>
+        </select>
+        <button id="reset">重置筛选</button>
+      </div>
+      <div class="stats" id="stats">共 104 条</div>
+
+    <section class="ad-wrap ad-placeholder" aria-label="广告位占位">
+      <div class="ad-label">广告位占位</div>
+      <p>未配置 AdSense。填写 site_config.json 里的 adsense_client 与 adsense_slot_top 后重新生成页面。</p>
+    </section>
+    </section>
+
+    <section class="grid" id="grid">
+
+      <article class="card" data-period="古代" data-country="中国">
+        <img loading="lazy" src="assets/images/001_wu-guang.jpg" alt="吴广" />
+        <div class="meta">古代 · 中国</div>
+        <h3>吴广</h3>
+        <p class="idn">戍卒</p>
+        <p><strong>拐点：</strong>秦末统治危机（前209）</p>
+        <p><strong>事迹：</strong>与陈胜共同组织底层戍卒，从求生反抗转为集体起兵</p>
+        <p><strong>影响：</strong>底层动员逻辑被复制，平民反抗进入历史主舞台</p>
+        <p class="story">吴广（戍卒）处在秦末统治危机（前209）这一关键节点。其核心行为是：与陈胜共同组织底层戍卒，从求生反抗转为集体起兵。这一行动的历史后果是：底层动员逻辑被复制，平民反抗进入历史主舞台，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="古代" data-country="中国">
+        <img loading="lazy" src="assets/images/002_zhang-jue.jpg" alt="张角" />
+        <div class="meta">古代 · 中国</div>
+        <h3>张角</h3>
+        <p class="idn">民间宗教领袖</p>
+        <p><strong>拐点：</strong>东汉晚期失序（184）</p>
+        <p><strong>事迹：</strong>以太平道发动黄巾起义，整合乡里底层不满</p>
+        <p><strong>影响：</strong>中央权威被重创，地方军政坐大并加速东汉瓦解</p>
+        <p class="story">张角（民间宗教领袖）处在东汉晚期失序（184）这一关键节点。其核心行为是：以太平道发动黄巾起义，整合乡里底层不满。这一行动的历史后果是：中央权威被重创，地方军政坐大并加速东汉瓦解，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="古代" data-country="中国">
+        <img loading="lazy" src="assets/images/003_fang-la.jpg" alt="方腊" />
+        <div class="meta">古代 · 中国</div>
+        <h3>方腊</h3>
+        <p class="idn">民变领袖</p>
+        <p><strong>拐点：</strong>北宋财政与地方危机（1120）</p>
+        <p><strong>事迹：</strong>在江南组织大规模反抗，短期控制多地</p>
+        <p><strong>影响：</strong>宋廷军政资源被迫南调，王朝脆弱性显著暴露</p>
+        <p class="story">方腊（民变领袖）处在北宋财政与地方危机（1120）这一关键节点。其核心行为是：在江南组织大规模反抗，短期控制多地。这一行动的历史后果是：宋廷军政资源被迫南调，王朝脆弱性显著暴露，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="古代" data-country="中国">
+        <img loading="lazy" src="assets/images/004_jing-ke.jpg" alt="荆轲" />
+        <div class="meta">古代 · 中国</div>
+        <h3>荆轲</h3>
+        <p class="idn">游侠</p>
+        <p><strong>拐点：</strong>战国终局（前227）</p>
+        <p><strong>事迹：</strong>入秦行刺秦王，试图阻断秦统一进程</p>
+        <p><strong>影响：</strong>刺杀失败后秦国加速东进，六国抗秦空间进一步收缩</p>
+        <p class="story">荆轲（游侠）处在战国终局（前227）这一关键节点。其核心行为是：入秦行刺秦王，试图阻断秦统一进程。这一行动的历史后果是：刺杀失败后秦国加速东进，六国抗秦空间进一步收缩，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="古代" data-country="中国">
+        <img loading="lazy" src="assets/images/005_chen-sheng.png" alt="陈胜" />
+        <div class="meta">古代 · 中国</div>
+        <h3>陈胜</h3>
+        <p class="idn">戍卒</p>
+        <p><strong>拐点：</strong>秦末统治危机（前209）</p>
+        <p><strong>事迹：</strong>在大泽乡以“误期必死”为背景发动起义，公开挑战秦法</p>
+        <p><strong>影响：</strong>反秦战争迅速扩散，秦帝国在短期内走向崩解</p>
+        <p class="story">陈胜（戍卒）处在秦末统治危机（前209）这一关键节点。其核心行为是：在大泽乡以“误期必死”为背景发动起义，公开挑战秦法。这一行动的历史后果是：反秦战争迅速扩散，秦帝国在短期内走向崩解，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="古代" data-country="中国">
+        <img loading="lazy" src="assets/images/006_huang-chao.jpg" alt="黄巢" />
+        <div class="meta">古代 · 中国</div>
+        <h3>黄巢</h3>
+        <p class="idn">私盐贩出身起义者</p>
+        <p><strong>拐点：</strong>晚唐崩解（9世纪末）</p>
+        <p><strong>事迹：</strong>率起义军攻入长安，迫使皇帝出逃</p>
+        <p><strong>影响：</strong>唐廷统治能力被打穿，藩镇化与军阀化进一步深化</p>
+        <p class="story">黄巢（私盐贩出身起义者）处在晚唐崩解（9世纪末）这一关键节点。其核心行为是：率起义军攻入长安，迫使皇帝出逃。这一行动的历史后果是：唐廷统治能力被打穿，藩镇化与军阀化进一步深化，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="古代" data-country="古希腊">
+        <img loading="lazy" src="assets/images/007_ephialtes.png" alt="伊菲阿尔特斯" />
+        <div class="meta">古代 · 古希腊</div>
+        <h3>伊菲阿尔特斯</h3>
+        <p class="idn">地方向导</p>
+        <p><strong>拐点：</strong>温泉关战役（前480）</p>
+        <p><strong>事迹：</strong>向波斯军泄露绕后山路</p>
+        <p><strong>影响：</strong>联军防线被突破，温泉关阻击战提前终结</p>
+        <p class="story">伊菲阿尔特斯（地方向导）处在温泉关战役（前480）这一关键节点。其核心行为是：向波斯军泄露绕后山路。这一行动的历史后果是：联军防线被突破，温泉关阻击战提前终结，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="古代" data-country="古罗马">
+        <img loading="lazy" src="assets/images/008_spartacus.jpg" alt="斯巴达克斯" />
+        <div class="meta">古代 · 古罗马</div>
+        <h3>斯巴达克斯</h3>
+        <p class="idn">角斗士奴隶</p>
+        <p><strong>拐点：</strong>罗马共和国扩张高峰</p>
+        <p><strong>事迹：</strong>领导奴隶起义，持续冲击意大利本土治安与军政秩序</p>
+        <p><strong>影响：</strong>奴隶制风险被放大，后世反压迫叙事长期以其为象征</p>
+        <p class="story">斯巴达克斯（角斗士奴隶）处在罗马共和国扩张高峰这一关键节点。其核心行为是：领导奴隶起义，持续冲击意大利本土治安与军政秩序。这一行动的历史后果是：奴隶制风险被放大，后世反压迫叙事长期以其为象征，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="古代" data-country="意大利（佛罗伦萨）">
+        <img loading="lazy" src="assets/images/009_michele-di-lando.png" alt="米凯莱·迪兰多" />
+        <div class="meta">古代 · 意大利（佛罗伦萨）</div>
+        <h3>米凯莱·迪兰多</h3>
+        <p class="idn">羊毛工</p>
+        <p><strong>拐点：</strong>乔姆皮起义（1378）</p>
+        <p><strong>事迹：</strong>代表无行会工人进入城市权力中心</p>
+        <p><strong>影响：</strong>劳动阶层政治代表权问题被提前提出</p>
+        <p class="story">米凯莱·迪兰多（羊毛工）处在乔姆皮起义（1378）这一关键节点。其核心行为是：代表无行会工人进入城市权力中心。这一行动的历史后果是：劳动阶层政治代表权问题被提前提出，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="古代" data-country="意大利（佛罗伦萨）">
+        <img loading="lazy" src="assets/images/010_savonarola.jpg" alt="萨沃纳罗拉" />
+        <div class="meta">古代 · 意大利（佛罗伦萨）</div>
+        <h3>萨沃纳罗拉</h3>
+        <p class="idn">修士</p>
+        <p><strong>拐点：</strong>文艺复兴晚期城市危机</p>
+        <p><strong>事迹：</strong>以布道短期影响佛罗伦萨政治与社会风气</p>
+        <p><strong>影响：</strong>宗教伦理与世俗治理边界被重新争论</p>
+        <p class="story">萨沃纳罗拉（修士）处在文艺复兴晚期城市危机这一关键节点。其核心行为是：以布道短期影响佛罗伦萨政治与社会风气。这一行动的历史后果是：宗教伦理与世俗治理边界被重新争论，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="古代" data-country="法兰西/十字军世界">
+        <img loading="lazy" src="assets/images/011_peter-the-hermit.png" alt="彼得隐士" />
+        <div class="meta">古代 · 法兰西/十字军世界</div>
+        <h3>彼得隐士</h3>
+        <p class="idn">平民布道者</p>
+        <p><strong>拐点：</strong>第一次十字军东征前夜</p>
+        <p><strong>事迹：</strong>发动大规模平民宗教动员</p>
+        <p><strong>影响：</strong>十字军行动被提前推入不可逆轨道</p>
+        <p class="story">彼得隐士（平民布道者）处在第一次十字军东征前夜这一关键节点。其核心行为是：发动大规模平民宗教动员。这一行动的历史后果是：十字军行动被提前推入不可逆轨道，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="古代" data-country="法国">
+        <img loading="lazy" src="assets/images/012_guillaume-cale.png" alt="纪尧姆·卡尔" />
+        <div class="meta">古代 · 法国</div>
+        <h3>纪尧姆·卡尔</h3>
+        <p class="idn">农民起义领袖</p>
+        <p><strong>拐点：</strong>百年战争财政压力（1358）</p>
+        <p><strong>事迹：</strong>领导札克雷起义反抗封建剥夺</p>
+        <p><strong>影响：</strong>贵族与王权意识到底层暴动的制度风险</p>
+        <p class="story">纪尧姆·卡尔（农民起义领袖）处在百年战争财政压力（1358）这一关键节点。其核心行为是：领导札克雷起义反抗封建剥夺。这一行动的历史后果是：贵族与王权意识到底层暴动的制度风险，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="古代" data-country="法国">
+        <img loading="lazy" src="assets/images/013_joan-of-arc.png" alt="贞德" />
+        <div class="meta">古代 · 法国</div>
+        <h3>贞德</h3>
+        <p class="idn">农家少女</p>
+        <p><strong>拐点：</strong>百年战争后期</p>
+        <p><strong>事迹：</strong>参与奥尔良解围并提振法军士气</p>
+        <p><strong>影响：</strong>王权加冕进程被推动，法兰西国家认同得到强化</p>
+        <p class="story">贞德（农家少女）处在百年战争后期这一关键节点。其核心行为是：参与奥尔良解围并提振法军士气。这一行动的历史后果是：王权加冕进程被推动，法兰西国家认同得到强化，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="古代" data-country="波希米亚（今捷克）">
+        <img loading="lazy" src="assets/images/014_jan-hus.jpg" alt="扬·胡斯" />
+        <div class="meta">古代 · 波希米亚（今捷克）</div>
+        <h3>扬·胡斯</h3>
+        <p class="idn">大学教师与神职人员</p>
+        <p><strong>拐点：</strong>教会权威危机（1415）</p>
+        <p><strong>事迹：</strong>批评教会腐败并在审判后被处火刑</p>
+        <p><strong>影响：</strong>胡斯战争爆发，欧洲宗教改革前史被改写</p>
+        <p class="story">扬·胡斯（大学教师与神职人员）处在教会权威危机（1415）这一关键节点。其核心行为是：批评教会腐败并在审判后被处火刑。这一行动的历史后果是：胡斯战争爆发，欧洲宗教改革前史被改写，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="古代" data-country="神圣罗马帝国">
+        <img loading="lazy" src="assets/images/015_hans-bohm.jpg" alt="汉斯·伯姆" />
+        <div class="meta">古代 · 神圣罗马帝国</div>
+        <h3>汉斯·伯姆</h3>
+        <p class="idn">牧羊青年</p>
+        <p><strong>拐点：</strong>15世纪末基层宗教动员</p>
+        <p><strong>事迹：</strong>以宗教宣讲组织农民与贫民集结</p>
+        <p><strong>影响：</strong>诸侯与教会对民间动员的警惕显著提高</p>
+        <p class="story">汉斯·伯姆（牧羊青年）处在15世纪末基层宗教动员这一关键节点。其核心行为是：以宗教宣讲组织农民与贫民集结。这一行动的历史后果是：诸侯与教会对民间动员的警惕显著提高，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="古代" data-country="英格兰">
+        <img loading="lazy" src="assets/images/016_jack-cade.png" alt="杰克·凯德" />
+        <div class="meta">古代 · 英格兰</div>
+        <h3>杰克·凯德</h3>
+        <p class="idn">平民起义领袖</p>
+        <p><strong>拐点：</strong>兰开斯特王朝危机（1450）</p>
+        <p><strong>事迹：</strong>发动反腐与反税起义并进入伦敦</p>
+        <p><strong>影响：</strong>王权失灵被公开化，内战前夜的裂缝进一步扩大</p>
+        <p class="story">杰克·凯德（平民起义领袖）处在兰开斯特王朝危机（1450）这一关键节点。其核心行为是：发动反腐与反税起义并进入伦敦。这一行动的历史后果是：王权失灵被公开化，内战前夜的裂缝进一步扩大，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="古代" data-country="英格兰">
+        <img loading="lazy" src="assets/images/017_jack-straw.png" alt="杰克·斯特劳" />
+        <div class="meta">古代 · 英格兰</div>
+        <h3>杰克·斯特劳</h3>
+        <p class="idn">农民起义代表人物</p>
+        <p><strong>拐点：</strong>英格兰农民起义（1381）</p>
+        <p><strong>事迹：</strong>参与组织城市与乡村底层联合抗税</p>
+        <p><strong>影响：</strong>征税合法性问题被迫进入政治中心</p>
+        <p class="story">杰克·斯特劳（农民起义代表人物）处在英格兰农民起义（1381）这一关键节点。其核心行为是：参与组织城市与乡村底层联合抗税。这一行动的历史后果是：征税合法性问题被迫进入政治中心，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="古代" data-country="英格兰">
+        <img loading="lazy" src="assets/images/018_wat-tyler.png" alt="沃特·泰勒" />
+        <div class="meta">古代 · 英格兰</div>
+        <h3>沃特·泰勒</h3>
+        <p class="idn">工匠出身起义领袖</p>
+        <p><strong>拐点：</strong>英格兰农民起义（1381）</p>
+        <p><strong>事迹：</strong>率农民军进逼伦敦，要求减税与限制农奴义务</p>
+        <p><strong>影响：</strong>起义虽败，但封建统治方式被迫调整</p>
+        <p class="story">沃特·泰勒（工匠出身起义领袖）处在英格兰农民起义（1381）这一关键节点。其核心行为是：率农民军进逼伦敦，要求减税与限制农奴义务。这一行动的历史后果是：起义虽败，但封建统治方式被迫调整，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="古代" data-country="英格兰">
+        <img loading="lazy" src="assets/images/019_john-ball.png" alt="约翰·鲍尔" />
+        <div class="meta">古代 · 英格兰</div>
+        <h3>约翰·鲍尔</h3>
+        <p class="idn">平民神父</p>
+        <p><strong>拐点：</strong>英格兰农民起义（1381）</p>
+        <p><strong>事迹：</strong>以布道语言传播平等观念，为起义提供思想合法性</p>
+        <p><strong>影响：</strong>平民政治话语持续沉淀，影响后续社会运动</p>
+        <p class="story">约翰·鲍尔（平民神父）处在英格兰农民起义（1381）这一关键节点。其核心行为是：以布道语言传播平等观念，为起义提供思想合法性。这一行动的历史后果是：平民政治话语持续沉淀，影响后续社会运动，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="近代" data-country="中国">
+        <img loading="lazy" src="assets/images/020_li-zicheng.jpg" alt="李自成" />
+        <div class="meta">近代 · 中国</div>
+        <h3>李自成</h3>
+        <p class="idn">驿卒出身起义者</p>
+        <p><strong>拐点：</strong>明清鼎革（1644）</p>
+        <p><strong>事迹：</strong>攻入北京并终结明廷核心统治</p>
+        <p><strong>影响：</strong>王朝更替进入不可逆阶段</p>
+        <p class="story">李自成（驿卒出身起义者）处在明清鼎革（1644）这一关键节点。其核心行为是：攻入北京并终结明廷核心统治。这一行动的历史后果是：王朝更替进入不可逆阶段，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="近代" data-country="中国">
+        <img loading="lazy" src="assets/images/021_lin-juemin.png" alt="林觉民" />
+        <div class="meta">近代 · 中国</div>
+        <h3>林觉民</h3>
+        <p class="idn">青年革命者</p>
+        <p><strong>拐点：</strong>黄花岗起义（1911）</p>
+        <p><strong>事迹：</strong>赴义前留下《与妻书》并参加武装起义</p>
+        <p><strong>影响：</strong>革命牺牲的情感动员在报刊时代大幅放大</p>
+        <p class="story">林觉民（青年革命者）处在黄花岗起义（1911）这一关键节点。其核心行为是：赴义前留下《与妻书》并参加武装起义。这一行动的历史后果是：革命牺牲的情感动员在报刊时代大幅放大，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="近代" data-country="中国">
+        <img loading="lazy" src="assets/images/022_xiong-bingkun.png" alt="熊秉坤" />
+        <div class="meta">近代 · 中国</div>
+        <h3>熊秉坤</h3>
+        <p class="idn">新军士兵</p>
+        <p><strong>拐点：</strong>辛亥革命爆发（1911）</p>
+        <p><strong>事迹：</strong>参与武昌起义早期关键军事行动</p>
+        <p><strong>影响：</strong>清廷统治快速瓦解并走向共和</p>
+        <p class="story">熊秉坤（新军士兵）处在辛亥革命爆发（1911）这一关键节点。其核心行为是：参与武昌起义早期关键军事行动。这一行动的历史后果是：清廷统治快速瓦解并走向共和，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="近代" data-country="中国">
+        <img loading="lazy" src="assets/images/023_qiu-jin.jpg" alt="秋瑾" />
+        <div class="meta">近代 · 中国</div>
+        <h3>秋瑾</h3>
+        <p class="idn">教师与革命者</p>
+        <p><strong>拐点：</strong>清末革命动员（1907）</p>
+        <p><strong>事迹：</strong>参与反清组织并以牺牲激发舆论</p>
+        <p><strong>影响：</strong>革命叙事的社会与性别动员力显著提升</p>
+        <p class="story">秋瑾（教师与革命者）处在清末革命动员（1907）这一关键节点。其核心行为是：参与反清组织并以牺牲激发舆论。这一行动的历史后果是：革命叙事的社会与性别动员力显著提升，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="近代" data-country="俄国">
+        <img loading="lazy" src="assets/images/024_georgy-gapon.jpg" alt="格奥尔基·加蓬" />
+        <div class="meta">近代 · 俄国</div>
+        <h3>格奥尔基·加蓬</h3>
+        <p class="idn">神父</p>
+        <p><strong>拐点：</strong>1905年革命前夜</p>
+        <p><strong>事迹：</strong>组织工人请愿赴冬宫并遭镇压</p>
+        <p><strong>影响：</strong>“流血星期日”触发帝俄革命浪潮</p>
+        <p class="story">格奥尔基·加蓬（神父）处在1905年革命前夜这一关键节点。其核心行为是：组织工人请愿赴冬宫并遭镇压。这一行动的历史后果是：“流血星期日”触发帝俄革命浪潮，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="近代" data-country="俄国">
+        <img loading="lazy" src="assets/images/025_sofia-perovskaya.png" alt="索菲娅·佩罗夫斯卡娅" />
+        <div class="meta">近代 · 俄国</div>
+        <h3>索菲娅·佩罗夫斯卡娅</h3>
+        <p class="idn">地下组织者</p>
+        <p><strong>拐点：</strong>沙皇遇刺（1881）</p>
+        <p><strong>事迹：</strong>参与并指挥刺杀亚历山大二世行动</p>
+        <p><strong>影响：</strong>帝俄改革窗口收缩并转向高压</p>
+        <p class="story">索菲娅·佩罗夫斯卡娅（地下组织者）处在沙皇遇刺（1881）这一关键节点。其核心行为是：参与并指挥刺杀亚历山大二世行动。这一行动的历史后果是：帝俄改革窗口收缩并转向高压，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="近代" data-country="俄国">
+        <img loading="lazy" src="assets/images/026_vera-zasulich.png" alt="维拉·扎苏里奇" />
+        <div class="meta">近代 · 俄国</div>
+        <h3>维拉·扎苏里奇</h3>
+        <p class="idn">激进分子</p>
+        <p><strong>拐点：</strong>帝俄政治暴力升级（1878）</p>
+        <p><strong>事迹：</strong>枪击彼得堡市长并在审判中获无罪</p>
+        <p><strong>影响：</strong>激进派与国家镇压双向升级</p>
+        <p class="story">维拉·扎苏里奇（激进分子）处在帝俄政治暴力升级（1878）这一关键节点。其核心行为是：枪击彼得堡市长并在审判中获无罪。这一行动的历史后果是：激进派与国家镇压双向升级，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="近代" data-country="加拿大">
+        <img loading="lazy" src="assets/images/027_louis-riel.png" alt="路易·里尔" />
+        <div class="meta">近代 · 加拿大</div>
+        <h3>路易·里尔</h3>
+        <p class="idn">梅蒂斯社群组织者</p>
+        <p><strong>拐点：</strong>加拿大西部扩张冲突</p>
+        <p><strong>事迹：</strong>两次领导社群反抗联邦政策</p>
+        <p><strong>影响：</strong>联邦国家中的族群权利问题长期制度化</p>
+        <p class="story">路易·里尔（梅蒂斯社群组织者）处在加拿大西部扩张冲突这一关键节点。其核心行为是：两次领导社群反抗联邦政策。这一行动的历史后果是：联邦国家中的族群权利问题长期制度化，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="近代" data-country="印度">
+        <img loading="lazy" src="assets/images/028_mangal-pandey.jpg" alt="曼加尔·潘迪" />
+        <div class="meta">近代 · 印度</div>
+        <h3>曼加尔·潘迪</h3>
+        <p class="idn">殖民军土兵</p>
+        <p><strong>拐点：</strong>1857年印度大起义</p>
+        <p><strong>事迹：</strong>向英军军官开火并公开反抗</p>
+        <p><strong>影响：</strong>起义扩散并导致英国改组对印统治</p>
+        <p class="story">曼加尔·潘迪（殖民军土兵）处在1857年印度大起义这一关键节点。其核心行为是：向英军军官开火并公开反抗。这一行动的历史后果是：起义扩散并导致英国改组对印统治，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="近代" data-country="古巴">
+        <img loading="lazy" src="assets/images/029_jose-marti.png" alt="何塞·马蒂" />
+        <div class="meta">近代 · 古巴</div>
+        <h3>何塞·马蒂</h3>
+        <p class="idn">记者与诗人</p>
+        <p><strong>拐点：</strong>古巴独立战争前夜</p>
+        <p><strong>事迹：</strong>组织流亡网络并回国参战</p>
+        <p><strong>影响：</strong>独立叙事从反殖民扩展到反依附</p>
+        <p class="story">何塞·马蒂（记者与诗人）处在古巴独立战争前夜这一关键节点。其核心行为是：组织流亡网络并回国参战。这一行动的历史后果是：独立叙事从反殖民扩展到反依附，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="近代" data-country="埃及">
+        <img loading="lazy" src="assets/images/030_ahmed-urabi.png" alt="艾哈迈德·乌拉比" />
+        <div class="meta">近代 · 埃及</div>
+        <h3>艾哈迈德·乌拉比</h3>
+        <p class="idn">农家出身军官</p>
+        <p><strong>拐点：</strong>埃及主权危机（1882）</p>
+        <p><strong>事迹：</strong>发起反特权与反外债控制运动</p>
+        <p><strong>影响：</strong>英国长期占领与埃及民族主义并行强化</p>
+        <p class="story">艾哈迈德·乌拉比（农家出身军官）处在埃及主权危机（1882）这一关键节点。其核心行为是：发起反特权与反外债控制运动。这一行动的历史后果是：英国长期占领与埃及民族主义并行强化，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="近代" data-country="塞尔维亚">
+        <img loading="lazy" src="assets/images/031_gavrilo-princip.png" alt="加夫里洛·普林西普" />
+        <div class="meta">近代 · 塞尔维亚</div>
+        <h3>加夫里洛·普林西普</h3>
+        <p class="idn">学生</p>
+        <p><strong>拐点：</strong>一战前夜（1914）</p>
+        <p><strong>事迹：</strong>在萨拉热窝刺杀奥匈皇储</p>
+        <p><strong>影响：</strong>同盟体系连锁开战并重塑20世纪</p>
+        <p class="story">加夫里洛·普林西普（学生）处在一战前夜（1914）这一关键节点。其核心行为是：在萨拉热窝刺杀奥匈皇储。这一行动的历史后果是：同盟体系连锁开战并重塑20世纪，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="近代" data-country="墨西哥">
+        <img loading="lazy" src="assets/images/032_miguel-hidalgo.jpg" alt="米格尔·伊达尔戈" />
+        <div class="meta">近代 · 墨西哥</div>
+        <h3>米格尔·伊达尔戈</h3>
+        <p class="idn">乡镇神父</p>
+        <p><strong>拐点：</strong>墨西哥独立战争开端（1810）</p>
+        <p><strong>事迹：</strong>发出“多洛雷斯呼声”号召反殖民起义</p>
+        <p><strong>影响：</strong>独立战争进入群众动员阶段</p>
+        <p class="story">米格尔·伊达尔戈（乡镇神父）处在墨西哥独立战争开端（1810）这一关键节点。其核心行为是：发出“多洛雷斯呼声”号召反殖民起义。这一行动的历史后果是：独立战争进入群众动员阶段，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="近代" data-country="德意志">
+        <img loading="lazy" src="assets/images/033_thomas-muntzer.jpg" alt="托马斯·闵采尔" />
+        <div class="meta">近代 · 德意志</div>
+        <h3>托马斯·闵采尔</h3>
+        <p class="idn">神职人员</p>
+        <p><strong>拐点：</strong>德意志农民战争（1524-1525）</p>
+        <p><strong>事迹：</strong>把宗教改革语言转化为社会平等动员</p>
+        <p><strong>影响：</strong>改革与革命边界被迫重划</p>
+        <p class="story">托马斯·闵采尔（神职人员）处在德意志农民战争（1524-1525）这一关键节点。其核心行为是：把宗教改革语言转化为社会平等动员。这一行动的历史后果是：改革与革命边界被迫重划，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="近代" data-country="德意志">
+        <img loading="lazy" src="assets/images/034_martin-luther.png" alt="马丁·路德" />
+        <div class="meta">近代 · 德意志</div>
+        <h3>马丁·路德</h3>
+        <p class="idn">修士与神学教师</p>
+        <p><strong>拐点：</strong>宗教改革开端（1517）</p>
+        <p><strong>事迹：</strong>公开批评赎罪券并挑战教会权威</p>
+        <p><strong>影响：</strong>欧洲宗教统一结构断裂，近代国家秩序重组</p>
+        <p class="story">马丁·路德（修士与神学教师）处在宗教改革开端（1517）这一关键节点。其核心行为是：公开批评赎罪券并挑战教会权威。这一行动的历史后果是：欧洲宗教统一结构断裂，近代国家秩序重组，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="近代" data-country="意大利（那不勒斯）">
+        <img loading="lazy" src="assets/images/035_masaniello.png" alt="马萨涅洛" />
+        <div class="meta">近代 · 意大利（那不勒斯）</div>
+        <h3>马萨涅洛</h3>
+        <p class="idn">渔民</p>
+        <p><strong>拐点：</strong>反税暴动（1647）</p>
+        <p><strong>事迹：</strong>把市场骚动升级为城市政治危机</p>
+        <p><strong>影响：</strong>近代城市财政统治风险被充分暴露</p>
+        <p class="story">马萨涅洛（渔民）处在反税暴动（1647）这一关键节点。其核心行为是：把市场骚动升级为城市政治危机。这一行动的历史后果是：近代城市财政统治风险被充分暴露，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="近代" data-country="日本">
+        <img loading="lazy" src="assets/images/036_nakahama-manjiro.png" alt="中滨万次郎" />
+        <div class="meta">近代 · 日本</div>
+        <h3>中滨万次郎</h3>
+        <p class="idn">渔民</p>
+        <p><strong>拐点：</strong>幕末开国认知转型</p>
+        <p><strong>事迹：</strong>漂流海外后带回航海与世界信息</p>
+        <p><strong>影响：</strong>幕末精英对外部世界的判断被显著刷新</p>
+        <p class="story">中滨万次郎（渔民）处在幕末开国认知转型这一关键节点。其核心行为是：漂流海外后带回航海与世界信息。这一行动的历史后果是：幕末精英对外部世界的判断被显著刷新，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="近代" data-country="日本">
+        <img loading="lazy" src="assets/images/037_yoshida-shoin.png" alt="吉田松阴" />
+        <div class="meta">近代 · 日本</div>
+        <h3>吉田松阴</h3>
+        <p class="idn">下级武士与教师</p>
+        <p><strong>拐点：</strong>幕末倒幕网络形成</p>
+        <p><strong>事迹：</strong>通过私塾培养并连接维新关键人才</p>
+        <p><strong>影响：</strong>倒幕思想与行动网络获得持续动员力</p>
+        <p class="story">吉田松阴（下级武士与教师）处在幕末倒幕网络形成这一关键节点。其核心行为是：通过私塾培养并连接维新关键人才。这一行动的历史后果是：倒幕思想与行动网络获得持续动员力，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="近代" data-country="日本">
+        <img loading="lazy" src="assets/images/038_sakamoto-ryoma.jpg" alt="坂本龙马" />
+        <div class="meta">近代 · 日本</div>
+        <h3>坂本龙马</h3>
+        <p class="idn">下级武士</p>
+        <p><strong>拐点：</strong>幕末政权转移</p>
+        <p><strong>事迹：</strong>斡旋萨长同盟并推动大政奉还方案</p>
+        <p><strong>影响：</strong>明治维新进程被加速并降低内战成本</p>
+        <p class="story">坂本龙马（下级武士）处在幕末政权转移这一关键节点。其核心行为是：斡旋萨长同盟并推动大政奉还方案。这一行动的历史后果是：明治维新进程被加速并降低内战成本，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="近代" data-country="法国">
+        <img loading="lazy" src="assets/images/039_camille-desmoulins.png" alt="卡米耶·德穆兰" />
+        <div class="meta">近代 · 法国</div>
+        <h3>卡米耶·德穆兰</h3>
+        <p class="idn">律师与记者</p>
+        <p><strong>拐点：</strong>法国大革命爆发（1789）</p>
+        <p><strong>事迹：</strong>街头演说号召市民武装</p>
+        <p><strong>影响：</strong>攻占巴士底狱前后的动员被快速点燃</p>
+        <p class="story">卡米耶·德穆兰（律师与记者）处在法国大革命爆发（1789）这一关键节点。其核心行为是：街头演说号召市民武装。这一行动的历史后果是：攻占巴士底狱前后的动员被快速点燃，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="近代" data-country="法国">
+        <img loading="lazy" src="assets/images/040_charlotte-corday.png" alt="夏洛特·科黛" />
+        <div class="meta">近代 · 法国</div>
+        <h3>夏洛特·科黛</h3>
+        <p class="idn">平民女性</p>
+        <p><strong>拐点：</strong>法国革命激进化（1793）</p>
+        <p><strong>事迹：</strong>刺杀马拉以图遏制政治暴力</p>
+        <p><strong>影响：</strong>革命内斗反而升级并强化清洗逻辑</p>
+        <p class="story">夏洛特·科黛（平民女性）处在法国革命激进化（1793）这一关键节点。其核心行为是：刺杀马拉以图遏制政治暴力。这一行动的历史后果是：革命内斗反而升级并强化清洗逻辑，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="近代" data-country="法国">
+        <img loading="lazy" src="assets/images/041_olympe-de-gouges.png" alt="奥朗普·德·古热" />
+        <div class="meta">近代 · 法国</div>
+        <h3>奥朗普·德·古热</h3>
+        <p class="idn">作家</p>
+        <p><strong>拐点：</strong>革命时期权利重构</p>
+        <p><strong>事迹：</strong>发表《女权与女公民权宣言》</p>
+        <p><strong>影响：</strong>现代公民权讨论被迫纳入性别维度</p>
+        <p class="story">奥朗普·德·古热（作家）处在革命时期权利重构这一关键节点。其核心行为是：发表《女权与女公民权宣言》。这一行动的历史后果是：现代公民权讨论被迫纳入性别维度，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="近代" data-country="海地">
+        <img loading="lazy" src="assets/images/042_dutty-boukman.png" alt="杜蒂·布克曼" />
+        <div class="meta">近代 · 海地</div>
+        <h3>杜蒂·布克曼</h3>
+        <p class="idn">奴隶起义动员者</p>
+        <p><strong>拐点：</strong>海地革命前夜（1791）</p>
+        <p><strong>事迹：</strong>组织誓约与跨种植园起义</p>
+        <p><strong>影响：</strong>海地独立进程被触发并冲击奴隶制度</p>
+        <p class="story">杜蒂·布克曼（奴隶起义动员者）处在海地革命前夜（1791）这一关键节点。其核心行为是：组织誓约与跨种植园起义。这一行动的历史后果是：海地独立进程被触发并冲击奴隶制度，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="近代" data-country="爱尔兰">
+        <img loading="lazy" src="assets/images/043_james-connolly.png" alt="詹姆斯·康诺利" />
+        <div class="meta">近代 · 爱尔兰</div>
+        <h3>詹姆斯·康诺利</h3>
+        <p class="idn">工运组织者</p>
+        <p><strong>拐点：</strong>复活节起义（1916）</p>
+        <p><strong>事迹：</strong>从劳工政治转入武装反英行动</p>
+        <p><strong>影响：</strong>处决效应反转舆论并加速独立运动</p>
+        <p class="story">詹姆斯·康诺利（工运组织者）处在复活节起义（1916）这一关键节点。其核心行为是：从劳工政治转入武装反英行动。这一行动的历史后果是：处决效应反转舆论并加速独立运动，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="近代" data-country="美国">
+        <img loading="lazy" src="assets/images/044_crispus-attucks.jpg" alt="克里斯普斯·阿塔克斯" />
+        <div class="meta">近代 · 美国</div>
+        <h3>克里斯普斯·阿塔克斯</h3>
+        <p class="idn">码头工人</p>
+        <p><strong>拐点：</strong>波士顿惨案（1770）</p>
+        <p><strong>事迹：</strong>在街头冲突中遇害并被广泛纪念</p>
+        <p><strong>影响：</strong>反英动员情绪升级并走向独立战争</p>
+        <p class="story">克里斯普斯·阿塔克斯（码头工人）处在波士顿惨案（1770）这一关键节点。其核心行为是：在街头冲突中遇害并被广泛纪念。这一行动的历史后果是：反英动员情绪升级并走向独立战争，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="近代" data-country="美国">
+        <img loading="lazy" src="assets/images/045_john-brown.jpg" alt="约翰·布朗" />
+        <div class="meta">近代 · 美国</div>
+        <h3>约翰·布朗</h3>
+        <p class="idn">激进废奴者</p>
+        <p><strong>拐点：</strong>哈珀斯费里突袭（1859）</p>
+        <p><strong>事迹：</strong>袭击兵工厂试图引发奴隶起义</p>
+        <p><strong>影响：</strong>南北互信坍塌并加速内战到来</p>
+        <p class="story">约翰·布朗（激进废奴者）处在哈珀斯费里突袭（1859）这一关键节点。其核心行为是：袭击兵工厂试图引发奴隶起义。这一行动的历史后果是：南北互信坍塌并加速内战到来，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="近代" data-country="美国">
+        <img loading="lazy" src="assets/images/046_ida-b-wells.png" alt="艾达·B·威尔斯" />
+        <div class="meta">近代 · 美国</div>
+        <h3>艾达·B·威尔斯</h3>
+        <p class="idn">调查记者</p>
+        <p><strong>拐点：</strong>美国重建后种族暴力高发</p>
+        <p><strong>事迹：</strong>系统揭露私刑与种族恐怖机制</p>
+        <p><strong>影响：</strong>反私刑与民权运动获得事实基础</p>
+        <p class="story">艾达·B·威尔斯（调查记者）处在美国重建后种族暴力高发这一关键节点。其核心行为是：系统揭露私刑与种族恐怖机制。这一行动的历史后果是：反私刑与民权运动获得事实基础，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="近代" data-country="英国">
+        <img loading="lazy" src="assets/images/047_guy-fawkes.png" alt="盖伊·福克斯" />
+        <div class="meta">近代 · 英国</div>
+        <h3>盖伊·福克斯</h3>
+        <p class="idn">下级军人</p>
+        <p><strong>拐点：</strong>火药阴谋案（1605）</p>
+        <p><strong>事迹：</strong>参与炸毁议会计划并被捕</p>
+        <p><strong>影响：</strong>国家安全与宗教忠诚机制被长期强化</p>
+        <p class="story">盖伊·福克斯（下级军人）处在火药阴谋案（1605）这一关键节点。其核心行为是：参与炸毁议会计划并被捕。这一行动的历史后果是：国家安全与宗教忠诚机制被长期强化，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="近代" data-country="英国">
+        <img loading="lazy" src="assets/images/048_emily-davison.png" alt="艾米莉·戴维森" />
+        <div class="meta">近代 · 英国</div>
+        <h3>艾米莉·戴维森</h3>
+        <p class="idn">女性参政运动者</p>
+        <p><strong>拐点：</strong>英国妇女参政运动高峰（1913）</p>
+        <p><strong>事迹：</strong>在德比赛马现场以身体抗争制造公共震动</p>
+        <p><strong>影响：</strong>女性政治权利议题被推向全国焦点</p>
+        <p class="story">艾米莉·戴维森（女性参政运动者）处在英国妇女参政运动高峰（1913）这一关键节点。其核心行为是：在德比赛马现场以身体抗争制造公共震动。这一行动的历史后果是：女性政治权利议题被推向全国焦点，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="近代" data-country="菲律宾">
+        <img loading="lazy" src="assets/images/049_andres-bonifacio.jpg" alt="安德烈斯·博尼法西奥" />
+        <div class="meta">近代 · 菲律宾</div>
+        <h3>安德烈斯·博尼法西奥</h3>
+        <p class="idn">仓库职员出身革命者</p>
+        <p><strong>拐点：</strong>菲律宾反殖民革命（1896）</p>
+        <p><strong>事迹：</strong>创建卡蒂普南并发动群众武装</p>
+        <p><strong>影响：</strong>独立革命由精英改革转向全民政治</p>
+        <p class="story">安德烈斯·博尼法西奥（仓库职员出身革命者）处在菲律宾反殖民革命（1896）这一关键节点。其核心行为是：创建卡蒂普南并发动群众武装。这一行动的历史后果是：独立革命由精英改革转向全民政治，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="现代" data-country="东德">
+        <img loading="lazy" src="assets/images/050_peter-fechter.png" alt="彼得·费希特" />
+        <div class="meta">现代 · 东德</div>
+        <h3>彼得·费希特</h3>
+        <p class="idn">青年工人</p>
+        <p><strong>拐点：</strong>柏林墙人道危机（1962）</p>
+        <p><strong>事迹：</strong>越墙中枪后失救身亡</p>
+        <p><strong>影响：</strong>边境暴力的国际舆论压力骤增</p>
+        <p class="story">彼得·费希特（青年工人）处在柏林墙人道危机（1962）这一关键节点。其核心行为是：越墙中枪后失救身亡。这一行动的历史后果是：边境暴力的国际舆论压力骤增，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="现代" data-country="中国">
+        <img loading="lazy" src="assets/images/051_tank-man.png" alt="“坦克人”" />
+        <div class="meta">现代 · 中国</div>
+        <h3>“坦克人”</h3>
+        <p class="idn">身份未最终确认的普通市民</p>
+        <p><strong>拐点：</strong>1989年北京街头</p>
+        <p><strong>事迹：</strong>独自阻挡坦克纵队前进</p>
+        <p><strong>影响：</strong>成为全球传播的个人抵抗象征影像</p>
+        <p class="story">“坦克人”（身份未最终确认的普通市民）处在1989年北京街头这一关键节点。其核心行为是：独自阻挡坦克纵队前进。这一行动的历史后果是：成为全球传播的个人抵抗象征影像，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="现代" data-country="中国">
+        <img loading="lazy" src="assets/images/052_sun-zhigang.png" alt="孙志刚" />
+        <div class="meta">现代 · 中国</div>
+        <h3>孙志刚</h3>
+        <p class="idn">普通公民</p>
+        <p><strong>拐点：</strong>法治纠偏节点（2003）</p>
+        <p><strong>事迹：</strong>收容死亡案引发全国法律与舆论讨论</p>
+        <p><strong>影响：</strong>收容遣送制度被废止并推动权利保障</p>
+        <p class="story">孙志刚（普通公民）处在法治纠偏节点（2003）这一关键节点。其核心行为是：收容死亡案引发全国法律与舆论讨论。这一行动的历史后果是：收容遣送制度被废止并推动权利保障，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="现代" data-country="中国">
+        <img loading="lazy" src="assets/images/053_zhang-zhixin.png" alt="张志新" />
+        <div class="meta">现代 · 中国</div>
+        <h3>张志新</h3>
+        <p class="idn">普通干部</p>
+        <p><strong>拐点：</strong>政治高压反思</p>
+        <p><strong>事迹：</strong>因公开异议遭长期迫害并被处决</p>
+        <p><strong>影响：</strong>改革后平反推动社会反思程序与权利边界</p>
+        <p class="story">张志新（普通干部）处在政治高压反思这一关键节点。其核心行为是：因公开异议遭长期迫害并被处决。这一行动的历史后果是：改革后平反推动社会反思程序与权利边界，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="现代" data-country="中国">
+        <img loading="lazy" src="assets/images/054_li-wenliang.jpg" alt="李文亮" />
+        <div class="meta">现代 · 中国</div>
+        <h3>李文亮</h3>
+        <p class="idn">医生</p>
+        <p><strong>拐点：</strong>公共卫生危机初期（2019-2020）</p>
+        <p><strong>事迹：</strong>最早发出风险提醒后去世</p>
+        <p><strong>影响：</strong>信息透明与早期预警机制成为公共核心议题</p>
+        <p class="story">李文亮（医生）处在公共卫生危机初期（2019-2020）这一关键节点。其核心行为是：最早发出风险提醒后去世。这一行动的历史后果是：信息透明与早期预警机制成为公共核心议题，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="现代" data-country="乌克兰">
+        <img loading="lazy" src="assets/images/055_serhiy-nigoyan.png" alt="谢尔盖·尼戈扬" />
+        <div class="meta">现代 · 乌克兰</div>
+        <h3>谢尔盖·尼戈扬</h3>
+        <p class="idn">青年抗议者</p>
+        <p><strong>拐点：</strong>广场运动升级（2014）</p>
+        <p><strong>事迹：</strong>成为最早遇害者之一</p>
+        <p><strong>影响：</strong>抗争叙事从政治谈判转向生死与尊严</p>
+        <p class="story">谢尔盖·尼戈扬（青年抗议者）处在广场运动升级（2014）这一关键节点。其核心行为是：成为最早遇害者之一。这一行动的历史后果是：抗争叙事从政治谈判转向生死与尊严，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="现代" data-country="以色列">
+        <img loading="lazy" src="assets/images/056_mordechai-vanunu.jpg" alt="莫迪凯·瓦努努" />
+        <div class="meta">现代 · 以色列</div>
+        <h3>莫迪凯·瓦努努</h3>
+        <p class="idn">核设施技术员</p>
+        <p><strong>拐点：</strong>中东核透明争议（1986）</p>
+        <p><strong>事迹：</strong>披露核计划细节</p>
+        <p><strong>影响：</strong>地区核扩散与民主监督议题长期升温</p>
+        <p class="story">莫迪凯·瓦努努（核设施技术员）处在中东核透明争议（1986）这一关键节点。其核心行为是：披露核计划细节。这一行动的历史后果是：地区核扩散与民主监督议题长期升温，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="现代" data-country="伊朗">
+        <img loading="lazy" src="assets/images/057_neda-agha-soltan.png" alt="内达·阿迦-苏丹" />
+        <div class="meta">现代 · 伊朗</div>
+        <h3>内达·阿迦-苏丹</h3>
+        <p class="idn">青年女性</p>
+        <p><strong>拐点：</strong>伊朗选后抗议（2009）</p>
+        <p><strong>事迹：</strong>街头遇害画面被全球传播</p>
+        <p><strong>影响：</strong>选举合法性与国家暴力问题持续国际化</p>
+        <p class="story">内达·阿迦-苏丹（青年女性）处在伊朗选后抗议（2009）这一关键节点。其核心行为是：街头遇害画面被全球传播。这一行动的历史后果是：选举合法性与国家暴力问题持续国际化，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="现代" data-country="伊朗">
+        <img loading="lazy" src="assets/images/058_mahsa-amini.png" alt="马赫萨·阿米尼" />
+        <div class="meta">现代 · 伊朗</div>
+        <h3>马赫萨·阿米尼</h3>
+        <p class="idn">普通青年女性</p>
+        <p><strong>拐点：</strong>全国抗议浪潮（2022）</p>
+        <p><strong>事迹：</strong>拘押后死亡引发“女性、生命、自由”运动</p>
+        <p><strong>影响：</strong>性别治理与国家合法性争论长期化</p>
+        <p class="story">马赫萨·阿米尼（普通青年女性）处在全国抗议浪潮（2022）这一关键节点。其核心行为是：拘押后死亡引发“女性、生命、自由”运动。这一行动的历史后果是：性别治理与国家合法性争论长期化，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="现代" data-country="南非">
+        <img loading="lazy" src="assets/images/059_steve-biko.png" alt="史蒂夫·比科" />
+        <div class="meta">现代 · 南非</div>
+        <h3>史蒂夫·比科</h3>
+        <p class="idn">青年活动者</p>
+        <p><strong>拐点：</strong>反种族隔离运动升级（1977）</p>
+        <p><strong>事迹：</strong>羁押中死亡激发国内外愤怒</p>
+        <p><strong>影响：</strong>黑人意识运动与国际制裁被加强</p>
+        <p class="story">史蒂夫·比科（青年活动者）处在反种族隔离运动升级（1977）这一关键节点。其核心行为是：羁押中死亡激发国内外愤怒。这一行动的历史后果是：黑人意识运动与国际制裁被加强，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="现代" data-country="南非">
+        <img loading="lazy" src="assets/images/060_hector-pieterson.jpg" alt="赫克托·彼得森" />
+        <div class="meta">现代 · 南非</div>
+        <h3>赫克托·彼得森</h3>
+        <p class="idn">学生</p>
+        <p><strong>拐点：</strong>索韦托起义（1976）</p>
+        <p><strong>事迹：</strong>示威中遇害并被摄影记录</p>
+        <p><strong>影响：</strong>国际反种族隔离压力大幅上升</p>
+        <p class="story">赫克托·彼得森（学生）处在索韦托起义（1976）这一关键节点。其核心行为是：示威中遇害并被摄影记录。这一行动的历史后果是：国际反种族隔离压力大幅上升，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="现代" data-country="叙利亚">
+        <img loading="lazy" src="assets/images/061_hamza-al-khatib.png" alt="哈姆扎·哈提卜" />
+        <div class="meta">现代 · 叙利亚</div>
+        <h3>哈姆扎·哈提卜</h3>
+        <p class="idn">少年</p>
+        <p><strong>拐点：</strong>叙利亚抗议初期（2011）</p>
+        <p><strong>事迹：</strong>拘押后死亡影像引发全国震动</p>
+        <p><strong>影响：</strong>局部示威快速升级为全国性危机</p>
+        <p class="story">哈姆扎·哈提卜（少年）处在叙利亚抗议初期（2011）这一关键节点。其核心行为是：拘押后死亡影像引发全国震动。这一行动的历史后果是：局部示威快速升级为全国性危机，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="现代" data-country="埃及">
+        <img loading="lazy" src="assets/images/062_khaled-said.png" alt="哈立德·赛义德" />
+        <div class="meta">现代 · 埃及</div>
+        <h3>哈立德·赛义德</h3>
+        <p class="idn">普通青年</p>
+        <p><strong>拐点：</strong>埃及抗议浪潮前夜（2010）</p>
+        <p><strong>事迹：</strong>羁押死亡案在网络广泛传播</p>
+        <p><strong>影响：</strong>街头动员阈值降低并促成全国示威</p>
+        <p class="story">哈立德·赛义德（普通青年）处在埃及抗议浪潮前夜（2010）这一关键节点。其核心行为是：羁押死亡案在网络广泛传播。这一行动的历史后果是：街头动员阈值降低并促成全国示威，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="现代" data-country="尼日利亚">
+        <img loading="lazy" src="assets/images/063_ken-saro-wiwa.jpg" alt="肯·萨罗-维瓦" />
+        <div class="meta">现代 · 尼日利亚</div>
+        <h3>肯·萨罗-维瓦</h3>
+        <p class="idn">作家与地方活动者</p>
+        <p><strong>拐点：</strong>资源开发与人权冲突（1995）</p>
+        <p><strong>事迹：</strong>揭露石油污染与社区受损后被处决</p>
+        <p><strong>影响：</strong>企业责任与环境正义议题国际化</p>
+        <p class="story">肯·萨罗-维瓦（作家与地方活动者）处在资源开发与人权冲突（1995）这一关键节点。其核心行为是：揭露石油污染与社区受损后被处决。这一行动的历史后果是：企业责任与环境正义议题国际化，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="现代" data-country="巴基斯坦">
+        <img loading="lazy" src="assets/images/064_malala-yousafzai.png" alt="马拉拉·优素福扎伊" />
+        <div class="meta">现代 · 巴基斯坦</div>
+        <h3>马拉拉·优素福扎伊</h3>
+        <p class="idn">女学生</p>
+        <p><strong>拐点：</strong>女童教育权全球议题（2012）</p>
+        <p><strong>事迹：</strong>遭枪击后继续倡导受教育权</p>
+        <p><strong>影响：</strong>教育公平与性别权利政策投入扩大</p>
+        <p class="story">马拉拉·优素福扎伊（女学生）处在女童教育权全球议题（2012）这一关键节点。其核心行为是：遭枪击后继续倡导受教育权。这一行动的历史后果是：教育公平与性别权利政策投入扩大，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="现代" data-country="巴西">
+        <img loading="lazy" src="assets/images/065_chico-mendes.png" alt="奇科·门德斯" />
+        <div class="meta">现代 · 巴西</div>
+        <h3>奇科·门德斯</h3>
+        <p class="idn">橡胶工人</p>
+        <p><strong>拐点：</strong>亚马孙开发冲突（1988）</p>
+        <p><strong>事迹：</strong>组织非暴力围堵抵抗毁林并遭暗杀</p>
+        <p><strong>影响：</strong>生态与社区权利议题进入全球政治中心</p>
+        <p class="story">奇科·门德斯（橡胶工人）处在亚马孙开发冲突（1988）这一关键节点。其核心行为是：组织非暴力围堵抵抗毁林并遭暗杀。这一行动的历史后果是：生态与社区权利议题进入全球政治中心，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="现代" data-country="德国">
+        <img loading="lazy" src="assets/images/066_benno-ohnesorg.png" alt="本诺·奥内索格" />
+        <div class="meta">现代 · 德国</div>
+        <h3>本诺·奥内索格</h3>
+        <p class="idn">学生</p>
+        <p><strong>拐点：</strong>西德学生运动转折（1967）</p>
+        <p><strong>事迹：</strong>抗议中遭警察枪击身亡</p>
+        <p><strong>影响：</strong>西德青年政治与社会批判浪潮全面升级</p>
+        <p class="story">本诺·奥内索格（学生）处在西德学生运动转折（1967）这一关键节点。其核心行为是：抗议中遭警察枪击身亡。这一行动的历史后果是：西德青年政治与社会批判浪潮全面升级，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="现代" data-country="德国">
+        <img loading="lazy" src="assets/images/067_georg-elser.png" alt="格奥尔格·艾尔塞尔" />
+        <div class="meta">现代 · 德国</div>
+        <h3>格奥尔格·艾尔塞尔</h3>
+        <p class="idn">木匠</p>
+        <p><strong>拐点：</strong>纳粹扩张前夜（1939）</p>
+        <p><strong>事迹：</strong>独自策划爆炸刺杀希特勒未遂</p>
+        <p><strong>影响：</strong>“普通人主动抵抗”成为后世核心反思议题</p>
+        <p class="story">格奥尔格·艾尔塞尔（木匠）处在纳粹扩张前夜（1939）这一关键节点。其核心行为是：独自策划爆炸刺杀希特勒未遂。这一行动的历史后果是：“普通人主动抵抗”成为后世核心反思议题，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="现代" data-country="德国">
+        <img loading="lazy" src="assets/images/068_sophie-scholl.jpg" alt="索菲·朔尔" />
+        <div class="meta">现代 · 德国</div>
+        <h3>索菲·朔尔</h3>
+        <p class="idn">学生</p>
+        <p><strong>拐点：</strong>纳粹统治下抵抗（1943）</p>
+        <p><strong>事迹：</strong>参与“白玫瑰”反战传单行动</p>
+        <p><strong>影响：</strong>战后德国公民抵抗伦理的重要象征形成</p>
+        <p class="story">索菲·朔尔（学生）处在纳粹统治下抵抗（1943）这一关键节点。其核心行为是：参与“白玫瑰”反战传单行动。这一行动的历史后果是：战后德国公民抵抗伦理的重要象征形成，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="现代" data-country="德国（东德）">
+        <img loading="lazy" src="assets/images/069_gunter-schabowski.png" alt="京特·沙博夫斯基" />
+        <div class="meta">现代 · 德国（东德）</div>
+        <h3>京特·沙博夫斯基</h3>
+        <p class="idn">中层官员</p>
+        <p><strong>拐点：</strong>柏林墙开放（1989）</p>
+        <p><strong>事迹：</strong>发布会口误称新规立即生效</p>
+        <p><strong>影响：</strong>关口实质放开并加速冷战终局</p>
+        <p class="story">京特·沙博夫斯基（中层官员）处在柏林墙开放（1989）这一关键节点。其核心行为是：发布会口误称新规立即生效。这一行动的历史后果是：关口实质放开并加速冷战终局，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="现代" data-country="德国（东德）">
+        <img loading="lazy" src="assets/images/070_harald-jager.png" alt="哈拉尔德·耶格尔" />
+        <div class="meta">现代 · 德国（东德）</div>
+        <h3>哈拉尔德·耶格尔</h3>
+        <p class="idn">边检官</p>
+        <p><strong>拐点：</strong>柏林墙当夜失效（1989）</p>
+        <p><strong>事迹：</strong>在现场压力下决定放行人群</p>
+        <p><strong>影响：</strong>墙体控制链条被执行层打断</p>
+        <p class="story">哈拉尔德·耶格尔（边检官）处在柏林墙当夜失效（1989）这一关键节点。其核心行为是：在现场压力下决定放行人群。这一行动的历史后果是：墙体控制链条被执行层打断，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="现代" data-country="德国（东德）">
+        <img loading="lazy" src="assets/images/071_conrad-schumann.png" alt="康拉德·舒曼" />
+        <div class="meta">现代 · 德国（东德）</div>
+        <h3>康拉德·舒曼</h3>
+        <p class="idn">边防士兵</p>
+        <p><strong>拐点：</strong>柏林墙修建初期（1961）</p>
+        <p><strong>事迹：</strong>越墙投奔西柏林并被拍下历史照片</p>
+        <p><strong>影响：</strong>东德边境合法性在舆论战中受重创</p>
+        <p class="story">康拉德·舒曼（边防士兵）处在柏林墙修建初期（1961）这一关键节点。其核心行为是：越墙投奔西柏林并被拍下历史照片。这一行动的历史后果是：东德边境合法性在舆论战中受重创，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="现代" data-country="捷克斯洛伐克">
+        <img loading="lazy" src="assets/images/072_jan-opletal.png" alt="扬·奥普莱塔尔" />
+        <div class="meta">现代 · 捷克斯洛伐克</div>
+        <h3>扬·奥普莱塔尔</h3>
+        <p class="idn">医学生</p>
+        <p><strong>拐点：</strong>纳粹占领下学生抗争（1939）</p>
+        <p><strong>事迹：</strong>抗议受伤后身亡并引发更大示威</p>
+        <p><strong>影响：</strong>学生抵抗日记忆跨代延续</p>
+        <p class="story">扬·奥普莱塔尔（医学生）处在纳粹占领下学生抗争（1939）这一关键节点。其核心行为是：抗议受伤后身亡并引发更大示威。这一行动的历史后果是：学生抵抗日记忆跨代延续，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="现代" data-country="捷克斯洛伐克">
+        <img loading="lazy" src="assets/images/073_jan-palach.png" alt="扬·帕拉赫" />
+        <div class="meta">现代 · 捷克斯洛伐克</div>
+        <h3>扬·帕拉赫</h3>
+        <p class="idn">大学生</p>
+        <p><strong>拐点：</strong>“正常化”时期抗议（1969）</p>
+        <p><strong>事迹：</strong>以自焚抗议政治压制</p>
+        <p><strong>影响：</strong>其记忆在1989年前后再度成为动员节点</p>
+        <p class="story">扬·帕拉赫（大学生）处在“正常化”时期抗议（1969）这一关键节点。其核心行为是：以自焚抗议政治压制。这一行动的历史后果是：其记忆在1989年前后再度成为动员节点，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="现代" data-country="智利">
+        <img loading="lazy" src="assets/images/074_rodrigo-rojas-de-negri.png" alt="罗德里戈·罗哈斯" />
+        <div class="meta">现代 · 智利</div>
+        <h3>罗德里戈·罗哈斯</h3>
+        <p class="idn">青年摄影者</p>
+        <p><strong>拐点：</strong>反独裁抗议（1986）</p>
+        <p><strong>事迹：</strong>抗议中遭严重烧伤后死亡</p>
+        <p><strong>影响：</strong>国际人权压力与国内反独裁动员上升</p>
+        <p class="story">罗德里戈·罗哈斯（青年摄影者）处在反独裁抗议（1986）这一关键节点。其核心行为是：抗议中遭严重烧伤后死亡。这一行动的历史后果是：国际人权压力与国内反独裁动员上升，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="现代" data-country="波兰">
+        <img loading="lazy" src="assets/images/075_anna-walentynowicz.png" alt="安娜·瓦连蒂诺维奇" />
+        <div class="meta">现代 · 波兰</div>
+        <h3>安娜·瓦连蒂诺维奇</h3>
+        <p class="idn">造船厂工人</p>
+        <p><strong>拐点：</strong>团结工会崛起（1980）</p>
+        <p><strong>事迹：</strong>被解雇引发全厂罢工并外溢全国</p>
+        <p><strong>影响：</strong>东欧体制转轨链条被提前触发</p>
+        <p class="story">安娜·瓦连蒂诺维奇（造船厂工人）处在团结工会崛起（1980）这一关键节点。其核心行为是：被解雇引发全厂罢工并外溢全国。这一行动的历史后果是：东欧体制转轨链条被提前触发，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="现代" data-country="波兰">
+        <img loading="lazy" src="assets/images/076_jan-karski.png" alt="扬·卡尔斯基" />
+        <div class="meta">现代 · 波兰</div>
+        <h3>扬·卡尔斯基</h3>
+        <p class="idn">地下信使</p>
+        <p><strong>拐点：</strong>二战灭绝罪行见证传播</p>
+        <p><strong>事迹：</strong>将犹太区与屠杀信息传递至盟国</p>
+        <p><strong>影响：</strong>战后人权记忆与证词伦理深受影响</p>
+        <p class="story">扬·卡尔斯基（地下信使）处在二战灭绝罪行见证传播这一关键节点。其核心行为是：将犹太区与屠杀信息传递至盟国。这一行动的历史后果是：战后人权记忆与证词伦理深受影响，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="现代" data-country="波兰">
+        <img loading="lazy" src="assets/images/077_jerzy-popieluszko.jpg" alt="耶日·波别乌什科" />
+        <div class="meta">现代 · 波兰</div>
+        <h3>耶日·波别乌什科</h3>
+        <p class="idn">神父</p>
+        <p><strong>拐点：</strong>波兰戒严期（1984）</p>
+        <p><strong>事迹：</strong>支持工运并遭安全部门绑架杀害</p>
+        <p><strong>影响：</strong>威权政权道德合法性进一步崩塌</p>
+        <p class="story">耶日·波别乌什科（神父）处在波兰戒严期（1984）这一关键节点。其核心行为是：支持工运并遭安全部门绑架杀害。这一行动的历史后果是：威权政权道德合法性进一步崩塌，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="现代" data-country="突尼斯">
+        <img loading="lazy" src="assets/images/078_mohamed-bouazizi.png" alt="穆罕默德·布瓦吉吉" />
+        <div class="meta">现代 · 突尼斯</div>
+        <h3>穆罕默德·布瓦吉吉</h3>
+        <p class="idn">街头小贩</p>
+        <p><strong>拐点：</strong>阿拉伯之春开端（2010）</p>
+        <p><strong>事迹：</strong>因执法冲突自焚抗议</p>
+        <p><strong>影响：</strong>突尼斯政局巨变并外溢至中东多国</p>
+        <p class="story">穆罕默德·布瓦吉吉（街头小贩）处在阿拉伯之春开端（2010）这一关键节点。其核心行为是：因执法冲突自焚抗议。这一行动的历史后果是：突尼斯政局巨变并外溢至中东多国，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="现代" data-country="罗马尼亚">
+        <img loading="lazy" src="assets/images/079_laszlo-tokes.png" alt="拉斯洛·托克什" />
+        <div class="meta">现代 · 罗马尼亚</div>
+        <h3>拉斯洛·托克什</h3>
+        <p class="idn">地方牧师</p>
+        <p><strong>拐点：</strong>罗马尼亚革命起点（1989）</p>
+        <p><strong>事迹：</strong>被强制迁离引发市民守护与抗议扩散</p>
+        <p><strong>影响：</strong>齐奥塞斯库政权迅速崩塌</p>
+        <p class="story">拉斯洛·托克什（地方牧师）处在罗马尼亚革命起点（1989）这一关键节点。其核心行为是：被强制迁离引发市民守护与抗议扩散。这一行动的历史后果是：齐奥塞斯库政权迅速崩塌，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="现代" data-country="美国">
+        <img loading="lazy" src="assets/images/080_daniel-ellsberg.png" alt="丹尼尔·艾尔斯伯格" />
+        <div class="meta">现代 · 美国</div>
+        <h3>丹尼尔·艾尔斯伯格</h3>
+        <p class="idn">政策分析员</p>
+        <p><strong>拐点：</strong>越战信任危机（1971）</p>
+        <p><strong>事迹：</strong>披露“五角大楼文件”</p>
+        <p><strong>影响：</strong>媒体监督与行政问责被显著强化</p>
+        <p class="story">丹尼尔·艾尔斯伯格（政策分析员）处在越战信任危机（1971）这一关键节点。其核心行为是：披露“五角大楼文件”。这一行动的历史后果是：媒体监督与行政问责被显著强化，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="现代" data-country="美国">
+        <img loading="lazy" src="assets/images/081_george-floyd.jpg" alt="乔治·弗洛伊德" />
+        <div class="meta">现代 · 美国</div>
+        <h3>乔治·弗洛伊德</h3>
+        <p class="idn">普通劳动者</p>
+        <p><strong>拐点：</strong>全球反警暴抗议（2020）</p>
+        <p><strong>事迹：</strong>执法致死影像引发跨国示威</p>
+        <p><strong>影响：</strong>警务问责与结构性种族议题进入政策议程</p>
+        <p class="story">乔治·弗洛伊德（普通劳动者）处在全球反警暴抗议（2020）这一关键节点。其核心行为是：执法致死影像引发跨国示威。这一行动的历史后果是：警务问责与结构性种族议题进入政策议程，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="现代" data-country="美国">
+        <img loading="lazy" src="assets/images/082_claudette-colvin.png" alt="克劳黛特·科尔文" />
+        <div class="meta">现代 · 美国</div>
+        <h3>克劳黛特·科尔文</h3>
+        <p class="idn">学生</p>
+        <p><strong>拐点：</strong>民权诉讼前奏（1955）</p>
+        <p><strong>事迹：</strong>更早拒绝让座并参与关键诉讼链条</p>
+        <p><strong>影响：</strong>公交隔离违宪判决获得基础原告支撑</p>
+        <p class="story">克劳黛特·科尔文（学生）处在民权诉讼前奏（1955）这一关键节点。其核心行为是：更早拒绝让座并参与关键诉讼链条。这一行动的历史后果是：公交隔离违宪判决获得基础原告支撑，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="现代" data-country="美国">
+        <img loading="lazy" src="assets/images/083_karen-silkwood.png" alt="凯伦·丝克伍德" />
+        <div class="meta">现代 · 美国</div>
+        <h3>凯伦·丝克伍德</h3>
+        <p class="idn">核工厂工人</p>
+        <p><strong>拐点：</strong>核工业安全争议（1974）</p>
+        <p><strong>事迹：</strong>揭露安全违规并在途中离奇身亡</p>
+        <p><strong>影响：</strong>核安全监管与工人吹哨议题被推上台面</p>
+        <p class="story">凯伦·丝克伍德（核工厂工人）处在核工业安全争议（1974）这一关键节点。其核心行为是：揭露安全违规并在途中离奇身亡。这一行动的历史后果是：核安全监管与工人吹哨议题被推上台面，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="现代" data-country="美国">
+        <img loading="lazy" src="assets/images/084_katharine-gun.png" alt="凯瑟琳·冈恩" />
+        <div class="meta">现代 · 美国</div>
+        <h3>凯瑟琳·冈恩</h3>
+        <p class="idn">情报翻译员</p>
+        <p><strong>拐点：</strong>伊拉克战争前夕（2003）</p>
+        <p><strong>事迹：</strong>泄露涉联合国监听备忘录</p>
+        <p><strong>影响：</strong>参战正当性与情报政治被长期质疑</p>
+        <p class="story">凯瑟琳·冈恩（情报翻译员）处在伊拉克战争前夕（2003）这一关键节点。其核心行为是：泄露涉联合国监听备忘录。这一行动的历史后果是：参战正当性与情报政治被长期质疑，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="现代" data-country="美国">
+        <img loading="lazy" src="assets/images/085_chelsea-manning.png" alt="切尔西·曼宁" />
+        <div class="meta">现代 · 美国</div>
+        <h3>切尔西·曼宁</h3>
+        <p class="idn">情报分析员</p>
+        <p><strong>拐点：</strong>反恐战争信息披露（2010）</p>
+        <p><strong>事迹：</strong>提供战地日志与外交电报</p>
+        <p><strong>影响：</strong>机密边界、吹哨伦理与战争透明度争议升级</p>
+        <p class="story">切尔西·曼宁（情报分析员）处在反恐战争信息披露（2010）这一关键节点。其核心行为是：提供战地日志与外交电报。这一行动的历史后果是：机密边界、吹哨伦理与战争透明度争议升级，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="现代" data-country="美国">
+        <img loading="lazy" src="assets/images/086_edward-snowden.jpg" alt="爱德华·斯诺登" />
+        <div class="meta">现代 · 美国</div>
+        <h3>爱德华·斯诺登</h3>
+        <p class="idn">技术外包人员</p>
+        <p><strong>拐点：</strong>数字监控争议（2013）</p>
+        <p><strong>事迹：</strong>披露大规模电子监控项目</p>
+        <p><strong>影响：</strong>全球隐私立法与加密实践被重塑</p>
+        <p class="story">爱德华·斯诺登（技术外包人员）处在数字监控争议（2013）这一关键节点。其核心行为是：披露大规模电子监控项目。这一行动的历史后果是：全球隐私立法与加密实践被重塑，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="现代" data-country="美国">
+        <img loading="lazy" src="assets/images/087_rodney-king.jpg" alt="罗德尼·金" />
+        <div class="meta">现代 · 美国</div>
+        <h3>罗德尼·金</h3>
+        <p class="idn">普通市民</p>
+        <p><strong>拐点：</strong>执法暴力影像化（1991）</p>
+        <p><strong>事迹：</strong>遭警察殴打录像公开传播</p>
+        <p><strong>影响：</strong>警务改革与种族正义讨论全面升级</p>
+        <p class="story">罗德尼·金（普通市民）处在执法暴力影像化（1991）这一关键节点。其核心行为是：遭警察殴打录像公开传播。这一行动的历史后果是：警务改革与种族正义讨论全面升级，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="现代" data-country="美国">
+        <img loading="lazy" src="assets/images/088_rosa-parks.png" alt="罗莎·帕克斯" />
+        <div class="meta">现代 · 美国</div>
+        <h3>罗莎·帕克斯</h3>
+        <p class="idn">缝纫工</p>
+        <p><strong>拐点：</strong>民权运动转折（1955）</p>
+        <p><strong>事迹：</strong>拒绝公交让座并被逮捕</p>
+        <p><strong>影响：</strong>蒙哥马利抵制运动启动并推动去隔离</p>
+        <p class="story">罗莎·帕克斯（缝纫工）处在民权运动转折（1955）这一关键节点。其核心行为是：拒绝公交让座并被逮捕。这一行动的历史后果是：蒙哥马利抵制运动启动并推动去隔离，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="现代" data-country="美国">
+        <img loading="lazy" src="assets/images/089_emmett-till.png" alt="艾米特·蒂尔" />
+        <div class="meta">现代 · 美国</div>
+        <h3>艾米特·蒂尔</h3>
+        <p class="idn">少年</p>
+        <p><strong>拐点：</strong>民权运动前夜（1955）</p>
+        <p><strong>事迹：</strong>其遇害与公开葬礼影像震动全国</p>
+        <p><strong>影响：</strong>种族暴力问题从地方化转为全国议程</p>
+        <p class="story">艾米特·蒂尔（少年）处在民权运动前夜（1955）这一关键节点。其核心行为是：其遇害与公开葬礼影像震动全国。这一行动的历史后果是：种族暴力问题从地方化转为全国议程，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="现代" data-country="美国">
+        <img loading="lazy" src="assets/images/090_mark-felt.jpg" alt="马克·费尔特" />
+        <div class="meta">现代 · 美国</div>
+        <h3>马克·费尔特</h3>
+        <p class="idn">FBI官员</p>
+        <p><strong>拐点：</strong>水门事件（1972-1974）</p>
+        <p><strong>事迹：</strong>匿名向媒体提供关键线索</p>
+        <p><strong>影响：</strong>总统问责机制加速并导致政局逆转</p>
+        <p class="story">马克·费尔特（FBI官员）处在水门事件（1972-1974）这一关键节点。其核心行为是：匿名向媒体提供关键线索。这一行动的历史后果是：总统问责机制加速并导致政局逆转，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="现代" data-country="苏丹">
+        <img loading="lazy" src="assets/images/091_alaa-salah.png" alt="阿拉·萨拉赫" />
+        <div class="meta">现代 · 苏丹</div>
+        <h3>阿拉·萨拉赫</h3>
+        <p class="idn">大学生</p>
+        <p><strong>拐点：</strong>苏丹革命（2019）</p>
+        <p><strong>事迹：</strong>以公开演说与影像成为抗议象征</p>
+        <p><strong>影响：</strong>女性与青年政治主体性被显著放大</p>
+        <p class="story">阿拉·萨拉赫（大学生）处在苏丹革命（2019）这一关键节点。其核心行为是：以公开演说与影像成为抗议象征。这一行动的历史后果是：女性与青年政治主体性被显著放大，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="现代" data-country="苏联">
+        <img loading="lazy" src="assets/images/092_stanislav-petrov.png" alt="斯坦尼斯拉夫·彼得罗夫" />
+        <div class="meta">现代 · 苏联</div>
+        <h3>斯坦尼斯拉夫·彼得罗夫</h3>
+        <p class="idn">预警值班军官</p>
+        <p><strong>拐点：</strong>核误报危机（1983）</p>
+        <p><strong>事迹：</strong>判断系统告警为误报并未升级</p>
+        <p><strong>影响：</strong>潜在核报复链条被避免</p>
+        <p class="story">斯坦尼斯拉夫·彼得罗夫（预警值班军官）处在核误报危机（1983）这一关键节点。其核心行为是：判断系统告警为误报并未升级。这一行动的历史后果是：潜在核报复链条被避免，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="现代" data-country="苏联">
+        <img loading="lazy" src="assets/images/093_valery-legasov.jpg" alt="瓦列里·列加索夫" />
+        <div class="meta">现代 · 苏联</div>
+        <h3>瓦列里·列加索夫</h3>
+        <p class="idn">科学家</p>
+        <p><strong>拐点：</strong>切尔诺贝利事故（1986）</p>
+        <p><strong>事迹：</strong>推动事故信息公开与技术反思</p>
+        <p><strong>影响：</strong>核安全制度与公共透明压力上升</p>
+        <p class="story">瓦列里·列加索夫（科学家）处在切尔诺贝利事故（1986）这一关键节点。其核心行为是：推动事故信息公开与技术反思。这一行动的历史后果是：核安全制度与公共透明压力上升，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="现代" data-country="苏联">
+        <img loading="lazy" src="assets/images/094_vasili-arkhipov.png" alt="瓦西里·阿尔希波夫" />
+        <div class="meta">现代 · 苏联</div>
+        <h3>瓦西里·阿尔希波夫</h3>
+        <p class="idn">潜艇军官</p>
+        <p><strong>拐点：</strong>古巴导弹危机（1962）</p>
+        <p><strong>事迹：</strong>在高压对峙中反对发射核鱼雷</p>
+        <p><strong>影响：</strong>核冲突升级链被关键性阻断</p>
+        <p class="story">瓦西里·阿尔希波夫（潜艇军官）处在古巴导弹危机（1962）这一关键节点。其核心行为是：在高压对峙中反对发射核鱼雷。这一行动的历史后果是：核冲突升级链被关键性阻断，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="现代" data-country="英国（北爱）">
+        <img loading="lazy" src="assets/images/095_bobby-sands.jpg" alt="博比·桑兹" />
+        <div class="meta">现代 · 英国（北爱）</div>
+        <h3>博比·桑兹</h3>
+        <p class="idn">囚犯与政治活动者</p>
+        <p><strong>拐点：</strong>北爱冲突（1981）</p>
+        <p><strong>事迹：</strong>绝食并在期间当选议员后身亡</p>
+        <p><strong>影响：</strong>共和派策略向选举政治并轨</p>
+        <p class="story">博比·桑兹（囚犯与政治活动者）处在北爱冲突（1981）这一关键节点。其核心行为是：绝食并在期间当选议员后身亡。这一行动的历史后果是：共和派策略向选举政治并轨，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="现代" data-country="荷兰/德国">
+        <img loading="lazy" src="assets/images/096_marinus-van-der-lubbe.png" alt="马里纳斯·范德吕贝" />
+        <div class="meta">现代 · 荷兰/德国</div>
+        <h3>马里纳斯·范德吕贝</h3>
+        <p class="idn">失业工人</p>
+        <p><strong>拐点：</strong>国会纵火案（1933）</p>
+        <p><strong>事迹：</strong>案件后被迅速定罪处决</p>
+        <p><strong>影响：</strong>纳粹借紧急状态法令系统摧毁公民自由</p>
+        <p class="story">马里纳斯·范德吕贝（失业工人）处在国会纵火案（1933）这一关键节点。其核心行为是：案件后被迅速定罪处决。这一行动的历史后果是：纳粹借紧急状态法令系统摧毁公民自由，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="现代" data-country="越南">
+        <img loading="lazy" src="assets/images/097_phan-thi-kim-phuc.png" alt="潘氏金福" />
+        <div class="meta">现代 · 越南</div>
+        <h3>潘氏金福</h3>
+        <p class="idn">平民儿童</p>
+        <p><strong>拐点：</strong>越战舆论拐点（1972）</p>
+        <p><strong>事迹：</strong>凝固汽油弹照片中的幸存者</p>
+        <p><strong>影响：</strong>战争道德代价被全球公众直观看见</p>
+        <p class="story">潘氏金福（平民儿童）处在越战舆论拐点（1972）这一关键节点。其核心行为是：凝固汽油弹照片中的幸存者。这一行动的历史后果是：战争道德代价被全球公众直观看见，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="现代" data-country="越南">
+        <img loading="lazy" src="assets/images/098_thich-quang-duc.png" alt="释广德" />
+        <div class="meta">现代 · 越南</div>
+        <h3>释广德</h3>
+        <p class="idn">僧人</p>
+        <p><strong>拐点：</strong>南越政权危机（1963）</p>
+        <p><strong>事迹：</strong>街头自焚抗议宗教压制</p>
+        <p><strong>影响：</strong>国际舆论与外交支持结构迅速变化</p>
+        <p class="story">释广德（僧人）处在南越政权危机（1963）这一关键节点。其核心行为是：街头自焚抗议宗教压制。这一行动的历史后果是：国际舆论与外交支持结构迅速变化，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="现代" data-country="阿根廷">
+        <img loading="lazy" src="assets/images/099_azucena-villaflor.png" alt="阿苏塞娜·比利亚弗洛尔" />
+        <div class="meta">现代 · 阿根廷</div>
+        <h3>阿苏塞娜·比利亚弗洛尔</h3>
+        <p class="idn">家庭主妇</p>
+        <p><strong>拐点：</strong>军政府“被失踪者”危机</p>
+        <p><strong>事迹：</strong>发起五月广场母亲持续公开抗议</p>
+        <p><strong>影响：</strong>人权追索与真相机制在转型后得以推进</p>
+        <p class="story">阿苏塞娜·比利亚弗洛尔（家庭主妇）处在军政府“被失踪者”危机这一关键节点。其核心行为是：发起五月广场母亲持续公开抗议。这一行动的历史后果是：人权追索与真相机制在转型后得以推进，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="现代" data-country="韩国">
+        <img loading="lazy" src="assets/images/100_jeon-tae-il.png" alt="全泰壹" />
+        <div class="meta">现代 · 韩国</div>
+        <h3>全泰壹</h3>
+        <p class="idn">青年裁缝</p>
+        <p><strong>拐点：</strong>劳工运动转折（1970）</p>
+        <p><strong>事迹：</strong>以自焚抗议血汗工厂制度</p>
+        <p><strong>影响：</strong>韩国劳工权益与民主化议程被显著推进</p>
+        <p class="story">全泰壹（青年裁缝）处在劳工运动转折（1970）这一关键节点。其核心行为是：以自焚抗议血汗工厂制度。这一行动的历史后果是：韩国劳工权益与民主化议程被显著推进，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="现代" data-country="韩国">
+        <img loading="lazy" src="assets/images/101_park-jong-cheol.png" alt="朴钟哲" />
+        <div class="meta">现代 · 韩国</div>
+        <h3>朴钟哲</h3>
+        <p class="idn">大学生</p>
+        <p><strong>拐点：</strong>威权统治危机（1987）</p>
+        <p><strong>事迹：</strong>审讯致死案曝光</p>
+        <p><strong>影响：</strong>跨阶层抗争合流并加速民主化</p>
+        <p class="story">朴钟哲（大学生）处在威权统治危机（1987）这一关键节点。其核心行为是：审讯致死案曝光。这一行动的历史后果是：跨阶层抗争合流并加速民主化，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="现代" data-country="韩国">
+        <img loading="lazy" src="assets/images/102_lee-han-yeol.jpg" alt="李韩烈" />
+        <div class="meta">现代 · 韩国</div>
+        <h3>李韩烈</h3>
+        <p class="idn">学生</p>
+        <p><strong>拐点：</strong>六月民主抗争（1987）</p>
+        <p><strong>事迹：</strong>示威中重伤去世并引发大规模悼念</p>
+        <p><strong>影响：</strong>总统直选改革被迫落地</p>
+        <p class="story">李韩烈（学生）处在六月民主抗争（1987）这一关键节点。其核心行为是：示威中重伤去世并引发大规模悼念。这一行动的历史后果是：总统直选改革被迫落地，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="现代" data-country="韩国">
+        <img loading="lazy" src="assets/images/103_yu-gwan-sun.jpg" alt="柳宽顺" />
+        <div class="meta">现代 · 韩国</div>
+        <h3>柳宽顺</h3>
+        <p class="idn">学生</p>
+        <p><strong>拐点：</strong>三一运动（1919）</p>
+        <p><strong>事迹：</strong>在地方持续组织反殖民示威</p>
+        <p><strong>影响：</strong>朝鲜半岛独立记忆与社会动员被长期塑造</p>
+        <p class="story">柳宽顺（学生）处在三一运动（1919）这一关键节点。其核心行为是：在地方持续组织反殖民示威。这一行动的历史后果是：朝鲜半岛独立记忆与社会动员被长期塑造，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+
+      <article class="card" data-period="现代" data-country="韩国">
+        <img loading="lazy" src="assets/images/104_kim-ju-yul.png" alt="金朱烈" />
+        <div class="meta">现代 · 韩国</div>
+        <h3>金朱烈</h3>
+        <p class="idn">学生</p>
+        <p><strong>拐点：</strong>四月革命（1960）</p>
+        <p><strong>事迹：</strong>其死亡证据引爆全国反舞弊示威</p>
+        <p><strong>影响：</strong>李承晚政权垮台并触发政局重组</p>
+        <p class="story">金朱烈（学生）处在四月革命（1960）这一关键节点。其核心行为是：其死亡证据引爆全国反舞弊示威。这一行动的历史后果是：李承晚政权垮台并触发政局重组，因此被视为“小人物撬动大历史”的典型案例。</p>
+      </article>
+    </section>
+
+    <footer>
+      文档文件：历史拐点小人物_分层整理.md ｜ 网页文件：index.html
+    </footer>
+  </main>
+
+  <script>
+    const period = document.getElementById('period');
+    const country = document.getElementById('country');
+    const reset = document.getElementById('reset');
+    const cards = [...document.querySelectorAll('.card')];
+    const stats = document.getElementById('stats');
+
+    function applyFilters() {
+      const p = period.value;
+      const c = country.value;
+      let visible = 0;
+      cards.forEach(card => {
+        const okP = !p || card.dataset.period === p;
+        const okC = !c || card.dataset.country === c;
+        const show = okP && okC;
+        card.style.display = show ? '' : 'none';
+        if (show) visible += 1;
+      });
+      stats.textContent = `共 ${visible} 条（总计 104 条）`;
+    }
+
+    period.addEventListener('change', applyFilters);
+    country.addEventListener('change', applyFilters);
+    reset.addEventListener('click', () => {
+      period.value = '';
+      country.value = '';
+      applyFilters();
+    });
+  </script>
+
+</body>
+</html>
