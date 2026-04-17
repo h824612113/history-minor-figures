@@ -13,7 +13,8 @@
 在项目目录执行：
 
 ```bash
-python3 /Users/hanhao/Documents/AllNovels/OrdinaryPeopleNovel/history_minor_figures_web/build_site.py
+cd /root/AllWebProjects/history_minor_figures_web
+python3 build_site.py
 ```
 
 首次运行会自动生成：
